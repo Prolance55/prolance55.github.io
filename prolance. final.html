@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProLance – Freelancing Startup</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+html, body{
+    height:100%;
+    background:black;
+    color:white;
+    scroll-behavior:smooth;
+}
+
+/* Smooth scroll container */
+.container{
+    height:100vh;
+    overflow-y:auto;
+    scroll-snap-type:y mandatory;
+    scroll-behavior:smooth;
+}
+
+/* Sections */
+section{
+    height:100vh;
+    scroll-snap-align:start;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+}
+
+/* Parallax background */
+.parallax{
+    position:absolute;
+    inset:-25%;
+    background-size:cover;
+    background-position:center;
+    filter:brightness(0.35);
+    z-index:-2;
+}
+
+/* Graphic overlay */
+.graphics{
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(0,255,213,0.15), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(255,0,150,0.12), transparent 45%);
+    z-index:-1;
+}
+
+/* Animations */
+.fade-up{
+    animation:fadeUp 1.4s ease forwards;
+}
+.fade-delay{
+    animation:fadeUp 1.4s ease forwards;
+    animation-delay:.6s;
+}
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(45px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Text styles */
+h1{
+    font-size:4rem;
+    letter-spacing:3px;
+}
+h2{
+    margin-top:15px;
+    font-weight:300;
+}
+.tagline{
+    margin-top:20px;
+    font-style:italic;
+    color:#aaa;
+}
+.counter{
+    margin-top:28px;
+    font-size:1.3rem;
+    color:#00ffd5;
+}
+.startup{
+    margin-top:10px;
+    font-size:.95rem;
+    color:#aaa;
+}
+
+/* Services */
+.services{
+    margin-top:30px;
+    font-size:1.3rem;
+    line-height:2.6rem;
+    color:#00ffd5;
+}
+
+/* Team */
+.team{
+    font-size:1.2rem;
+    line-height:2.4rem;
+}
+
+/* Booking */
+.email{
+    margin-top:25px;
+    font-size:1.1rem;
+    color:#00ffd5;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    h1{font-size:2.6rem;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PAGE 1 : HOME -->
+<section>
+    <div class="parallax" style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475');"></div>
+    <div class="graphics"></div>
+
+    <h1 class="fade-up">PROLANCE</h1>
+    <h2 class="fade-delay">An Online Based Startup</h2>
+    <div class="tagline fade-delay">Young Minds. Powerful Skills. Digital Impact.</div>
+
+    <div class="counter fade-delay">✔ 130+ Projects Successfully Delivered</div>
+    <div class="startup fade-delay">A startup by Ayush & Vignesh</div>
+</section>
+
+<!-- PAGE 2 : WORKS -->
+<section>
+    <div class="parallax" style="background-image:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d');"></div>
+    <div class="graphics"></div>
+
+    <h1 class="fade-up">What We Do</h1>
+    <div class="services fade-delay">
+        🎨 Graphic Designing<br>
+        🌐 Web Designing<br>
+        🎥 Animated Video Generation<br>
+        🖼️ Image & Video Editing<br>
+        ✨ And Much More
+    </div>
+</section>
+
+<!-- PAGE 3 : TEAM -->
+<section>
+    <div class="parallax" style="background-image:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f');"></div>
+    <div class="graphics"></div>
+
+    <h1 class="fade-up">Our Team</h1>
+    <div class="team fade-delay">
+        Ayush Sengupta – Founder, Compiler<br>
+        Vignesh Singh – Founder, Editor<br>
+        Arav Aggarwal – Graphic Designer<br>
+        Azlan Khan – Web Designer<br>
+        Navjot Singh – Programmer (Python, C++, Java)
+    </div>
+</section>
+
+<!-- PAGE 4 : BOOKING -->
+<section>
+    <div class="parallax" style="background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085');"></div>
+    <div class="graphics"></div>
+
+    <h1 class="fade-up">Book With Us</h1>
+    <h2 class="fade-delay">Let’s work together</h2>
+    <div class="email fade-delay">
+        ayushsengupta58@gmail.com<br>
+        vigneshsh1213@gmail.com
+    </div>
+</section>
+
+<!-- PAGE 5 : ABOUT -->
+<section>
+    <div class="parallax" style="background-image:url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d');"></div>
+    <div class="graphics"></div>
+
+    <h1 class="fade-up">About ProLance</h1>
+    <h2 class="fade-delay">
+        Fully online-based freelancing startup<br><br>
+        Designers & developers across India<br>
+        Average age: 16–18 years<br><br>
+        Skill-driven. Passion-powered.
+    </h2>
+</section>
+
+</div>
+
+<script>
+const container = document.querySelector('.container');
+container.addEventListener('scroll', ()=>{
+    document.querySelectorAll('.parallax').forEach(bg=>{
+        bg.style.transform = `translateY(${container.scrollTop * 0.3}px)`;
+    });
+});
+</script>
+
+</body>
+</html>
